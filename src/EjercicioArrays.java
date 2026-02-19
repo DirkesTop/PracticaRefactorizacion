@@ -12,138 +12,53 @@ public class EjercicioArrays {
     	int minNota = 11, maxNota = -1;
     	int indMin = 0, indMax = 0;
     	
-        //Genera notas random entre 1 y 10
-        for(int i=0; i < control.length; i++){
-            control[i] = (int)(Math.random()*11);
-        }
-        //buscamos al mayor
-        postEval = 11;
-        for(int i=0; i<control.length; i++){
-            int preEval = control[i];
-            if (preEval < postEval){
-                minNota = preEval;
-                postEval = control[i];
-            }
-        }
-        //buscamos al menor
-        postEval = 0;
-        for(int i=0; i<control.length; i++){
-            int preEval = control[i];
-            if (preEval > postEval){
-                maxNota = preEval;
-                postEval = control[i];
-            }
-        }
-        //creamos una lista de los alumnos de la clase
-        listaClase = new int[numAlumnos];
-        for (int i = 0; i < numAlumnos; i++){
-            listaClase[i] = i+1;
-        }
-        //Empezamos el uso de listas para facilitar la tarea de índices.
-        List notas = Arrays.asList(control);
-        indMinNota = notas.indexOf(minNota) + 1;
-        indMaxNota = notas.indexOf(maxNota) + 1;
+    	// 1. Generar notas y buscar el mejor/peor alumno en un solo bucle
+        for (int i = 0; i < numAlumnos; i++) {
+            control[i] = (int) (Math.random() * 11);
+            practicas[i] = (int) (Math.random() * 11);
+            calificaciones[i] = (control[i] + practicas[i]) / 2.0f;
 
-        //Comprobamos el resultado del ejercicio   
-        System.out.println("Mínimo es: " + minNota);
-        System.out.println("Máximo es: " + maxNota);
-        System.out.println("Indice del mínimo es : " + indMinNota);
-        System.out.println("Indice del máximo es : " + indMaxNota);
-        System.out.println("Lista de clase :" + Arrays.toString(listaClase));
-        System.out.println("Array de Notas :" + notas);
-        
-        //creamos el array de notas "practicas"
-        practicas = new int[numAlumnos];
-        for(int i=0; i < practicas.length; i++){
-            practicas[i] = (int)(Math.random()*11);
-        }
-        //Creamos el vector calificaciones
-        calificaciones = new float[numAlumnos];
-        for(int i = 0; i<control.length; i++){
-            calificaciones[i] = 
-                    (((float) control[i] 
-                    + (float) practicas[i]) 
-                    / 2);
-        }
-        System.out.println("Prácticas      :" + Arrays.toString(practicas));
-        System.out.println("Calificaciones :" + Arrays.toString(calificaciones));
-        
-        //Sacamos la estadística de calificaciones
-        //hacemos un array de 10 para la estadística.
-        estadistica = new float[10];
-      
-        for (int i=0; i<10; i++){
-            float count = 0;
-            float sum = 0;
-            for (int j=0; j<control.length; j++){
-                if ((i < calificaciones[j]) && ((i+1) >= calificaciones[j] )) {
-                    sum += calificaciones[j];
-                    count += 1;
-                }
+            // Buscamos la nota de control más baja y más alta
+            if (control[i] < minNota) {
+                minNota = control[i];
+                indMin = i + 1;
             }
-            if (count != 0){
-                estadistica[i] = ( (float)count / numAlumnos);
-            }else{ estadistica[i] = 0;}
-            double sol = (Math.round(estadistica[i] * 10000.0)) / 100.0;
-            System.out.println("Estadística nota tramo <=" 
-                + (i+1) + " = " 
-                + sol + "%");
-        }
-        //Aprobados y suspensos
-        aprobados = new int[numAlumnos];
-        suspensos = new int[numAlumnos];
-        int countAprobados = 0;
-        int countSuspensos = 0;
-        for (int i=0; i<numAlumnos; i++){
-            if (calificaciones[i] < 5){
-                aprobados[i] = i;
-                countAprobados += 1;
-            }else{ 
-                suspensos[i] = i;
-                countSuspensos += 1;
+            if (control[i] > maxNota) {
+                maxNota = control[i];
+                indMax = i + 1;
             }
-        }        
-        System.out.println("Relación de aprobados por nº de lista: " 
-                + Arrays.toString(aprobados));
-        System.out.println("Relación de suspensos por nº de lista: " 
-                + Arrays.toString(suspensos));
-        //Resumen de aprobados y suspensos
-        int i = 0;
-        int x = 0;
-        int[] a = new int[countAprobados];
-        int[] s = new int[countSuspensos];
-        while(i < aprobados.length){
-            if(aprobados[i] != 0){
-                a[x] = aprobados[i];
-                i++;
-                x++;
-            }else{ i++; }
         }
-        
-        i = x = 0;
-        while(i < suspensos.length){
-            if(suspensos[i] != 0){
-                s[x] = suspensos[i];
-                i++;
-                x++;
-            }else{ i++; }
+
+        // 2. Imprimir los resultados principales
+        System.out.println("Mínimo: " + minNota + " (Alumno nº " + indMin + ")");
+        System.out.println("Máximo: " + maxNota + " (Alumno nº " + indMax + ")");
+        System.out.println("Notas Control: " + Arrays.toString(control));
+        System.out.println("Calificaciones Finales: " + Arrays.toString(calificaciones));
+
+        // 3. Estadísticas de tramos (¿Cuántos alumnos hay en cada nota?)
+        for (int i = 0; i < 10; i++) {
+            int count = 0;
+            for (float nota : calificaciones) {
+                if (nota > i && nota <= (i + 1)) count++;
+            }
+            System.out.println("Tramo " + (i + 1) + ": " + (count * 100.0 / numAlumnos) + "%");
         }
-        System.out.println("Resumen  de aprobados por nº de lista: " 
-                + Arrays.toString(a));
-        System.out.println("Resumen  de aprobados por nº de lista: " 
-                + Arrays.toString(s));
-    
-        /*6. Suponer un vector de Calificaciones de tamaño 40 
-        (máximo de alumnos por clase), pero que solo almacena las
-        notas de 31 alumnos. Realizar un programa que permita insertar en
-        la posición 4 del vector la calificación de un nuevo 
-        alumno en clase al que supuestamente le corresponde como nota un 6.*/
-        calif = new double[40];
-        for (int j=0; j<31; j++){
-            calif[j] = (int)(Math.random()*11);
+
+        // 4. Listado de alumnos aprobados
+        System.out.print("Aprobados (nº lista): ");
+        for (int i = 0; i < numAlumnos; i++) {
+            if (calificaciones[i] >= 5) {
+                System.out.print((i + 1) + " ");
+            }
         }
-        System.out.println("Nota antigua alumno nº4: " + calif[3]); 
-        calif[3] = 6;
-        System.out.println("Nota nueva   alumno nº4: " + calif[3]);
+        System.out.println(); // Salto de línea
+
+        // 5. Ejercicio extra: Alumno nº 4
+        double[] notasEspecial = new double[40];
+        for (int j = 0; j < 31; j++) {
+            notasEspecial[j] = (int) (Math.random() * 11);
+        }
+        notasEspecial[3] = 6; // La posición 4 es el índice 3
+        System.out.println("Nota corregida alumno 4: " + notasEspecial[3]);
     }
 }
