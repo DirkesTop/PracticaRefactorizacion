@@ -4,20 +4,14 @@ import java.util.List;
 public class EjercicioArrays {
     
     public static void main(String[] args) {
-        int numAlumnos = 40;
-        //vector con las notas generadas
-        Integer[] control = new Integer[numAlumnos];
-		int[] listaClase;
-		int[] practicas;
-		float[] calificaciones;
-		float[] estadistica;
-		int[] aprobados;
-		int[] suspensos;
-        int maxNota = 0;
-        int minNota = 0;
-        int indMaxNota, indMinNota;
-        int postEval;
-		double[] calif;
+    	int numAlumnos = 40;
+    	int[] control = new int[numAlumnos];
+    	int[] practicas = new int[numAlumnos];
+    	float[] calificaciones = new float[numAlumnos];
+    	
+    	int minNota = 11, maxNota = -1;
+    	int indMin = 0, indMax = 0;
+    	
         //Genera notas random entre 1 y 10
         for(int i=0; i < control.length; i++){
             control[i] = (int)(Math.random()*11);
